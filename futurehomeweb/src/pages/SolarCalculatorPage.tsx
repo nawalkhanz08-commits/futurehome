@@ -75,10 +75,11 @@ function Tooltip({ text }: { text: string }) {
           <motion.div
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2 w-52 bg-gray-900 text-white text-xs rounded-lg p-2.5 shadow-xl text-center"
+            exit={{ opacity: 0, y: 4 }}
+            className="absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2 w-52 bg-white text-gray-900 text-xs rounded-lg p-2.5 shadow-xl text-center border border-gray-200"
           >
             {text}
+            <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-1 border-4 border-transparent border-t-white" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -101,7 +102,6 @@ export default function SolarCalculatorPage() {
     const currentAnnualBill = currentMonthlyBill * 12
 
     // Solar generation
-    const dailyGeneration = systemSize * peakSunHours * (panelEfficiency / 100) * (1 / 0.2) // kWh
     // Simpler: kW * sun hours * degradation factor
     const dailyGenerationKwh = systemSize * peakSunHours * 0.8 // 80% efficiency factor
     const monthlyGeneration = dailyGenerationKwh * 30

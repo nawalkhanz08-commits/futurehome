@@ -6,6 +6,10 @@ export default function FailurePage() {
   const location = useLocation()
   const errorMsg = location.state?.error || "An unexpected error occurred during processing."
 
+  if (errorMsg) {
+    console.error('Checkout failed:', errorMsg)
+  }
+
   return (
     <MarketingLayout>
       <div className="bg-slate-50 min-h-screen flex items-center justify-center pt-24 pb-12 px-4">
@@ -22,7 +26,7 @@ export default function FailurePage() {
           </p>
 
           <div className="bg-red-50 text-red-700 text-sm p-4 rounded-xl mb-8 border border-red-100 font-medium">
-            Error: {errorMsg}
+            We couldn't process your order. Please try again or contact support.
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

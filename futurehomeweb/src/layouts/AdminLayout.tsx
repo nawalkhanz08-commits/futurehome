@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink, useNavigate, Outlet } from 'react-router-dom'
+import { Link, NavLink, useNavigate, Outlet, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   LayoutDashboard,
@@ -18,7 +18,6 @@ import {
   AlertTriangle,
   Settings,
   ChevronRight,
-  Zap,
   FileText,
   MessageSquare,
   Globe,
@@ -78,6 +77,7 @@ export function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [profileMenuOpen, setProfileMenuOpen] = useState(false)
   const navigate = useNavigate()
+  const location = useLocation()
 
   const { data: lowStockProducts } = useLowStockProducts(10)
   const lowStockCount = lowStockProducts?.length ?? 0
@@ -268,9 +268,18 @@ export function AdminLayout() {
         </header>
 
         {/* Page */}
-        <main className="flex-1 overflow-auto">
-          <Outlet />
-        </main>
+        <AnimatePresence mode="wait">
+          <motion.main 
+            key={location.pathname}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3 }}
+            className="flex-1 overflow-auto"
+          >
+            <Outlet />
+          </motion.main>
+        </AnimatePresence>
       </div>
     </div>
   )

@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { AuthLayout } from '@/layouts/AuthLayout'
 import { forgotPasswordSchema, type ForgotPasswordFormData } from '@/features/auth/validation/authSchemas'
 import { useForgotPassword } from '@/features/auth/hooks/useAuthMutations'
+import { rateLimit } from '@/lib/rateLimit'
 import { cn } from '@/utils/cn'
 
 export default function ForgotPasswordPage() {
@@ -18,6 +19,10 @@ export default function ForgotPasswordPage() {
   })
 
   const onSubmit = async (data: ForgotPasswordFormData) => {
+    if (!rateLimit('forgotPassword', 2000)) {
+      console.warn('Too many reset attempts, please wait.')
+      return
+    }
     await forgotPassword.mutateAsync(data)
     setSent(true)
   }
@@ -54,11 +59,12 @@ export default function ForgotPasswordPage() {
         <div className="space-y-6">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="block text-sm font-medium text-[var(--text-secondary)]">Email address</label>
+              <label htmlFor="email" className="block text-sm font-medium text-[var(--text-secondary)]">Email address</label>
               <div className="relative">
                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
                 <input
                   {...register('email')}
+                  id="email"
                   type="email"
                   autoComplete="email"
                   placeholder="you@example.com"

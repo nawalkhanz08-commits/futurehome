@@ -3,7 +3,6 @@ import {
   ShoppingBag,
   Package,
   Clock,
-  CheckCircle2,
   Heart,
   ArrowRight,
   Zap,
@@ -13,7 +12,6 @@ import {
   Calculator,
   ExternalLink,
   TrendingUp,
-  Loader2,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { DashboardLayout } from '@/layouts/DashboardLayout'

@@ -29,10 +29,10 @@ export function toast(options: ToastOptions) {
   return id
 }
 
-export function useToastListener(callback: (toast: Toast) => void) {
-  toastListeners.push(callback)
+export function addToastListener(listener: (toast: Toast) => void) {
+  toastListeners.push(listener)
   return () => {
-    toastListeners = toastListeners.filter((l) => l !== callback)
+    toastListeners = toastListeners.filter((l) => l !== listener)
   }
 }
 

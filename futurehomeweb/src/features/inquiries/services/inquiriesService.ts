@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { supabase } from '@/services/supabase'
 import type { Inquiry, InquiryWithDetails } from '@/types/global.types'
 

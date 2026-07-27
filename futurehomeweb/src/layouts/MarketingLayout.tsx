@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ShoppingCart, Zap, Sun, Bike, Droplets, Lightbulb, Calculator } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
@@ -7,12 +7,6 @@ import { cn } from '@/utils/cn'
 import { useCartStore } from '@/features/cart/store/useCartStore'
 import type { ReactNode } from 'react'
 
-const navLinks = [
-  { label: 'Shop All', href: '/products' },
-  { label: 'Solar Energy', href: '/products?category=solar', icon: Sun },
-  { label: 'EV Bikes', href: '/products?category=ev-bikes', icon: Bike },
-  { label: 'Solar Calculator', href: '/solar-calculator', icon: Calculator },
-]
 
 const megaCategories = [
   { icon: Sun, label: 'Solar Panels & Systems', desc: 'Complete solar energy solutions', href: '/products?category=solar', color: 'text-amber-500 bg-amber-50' },
@@ -29,6 +23,7 @@ interface MarketingLayoutProps {
 
 export function MarketingLayout({ children }: MarketingLayoutProps) {
   const { isAuthenticated } = useAuth()
+  const location = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [megaOpen, setMegaOpen] = useState(false)
@@ -45,8 +40,8 @@ export function MarketingLayout({ children }: MarketingLayoutProps) {
       {/* Navbar */}
       <motion.header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#FFFFFF]',
-          scrolled ? 'border-b border-gray-100 shadow-sm' : ''
+          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[var(--bg-elevated)]',
+          scrolled ? 'border-b border-[var(--border-subtle)] shadow-sm' : ''
         )}
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -55,8 +50,8 @@ export function MarketingLayout({ children }: MarketingLayoutProps) {
         <div className="container-page flex items-center justify-between h-[90px] lg:h-[110px]">
           {/* Logo - Left */}
           <div className="flex-1 flex items-center justify-start">
-            <Link to="/" className="inline-block rounded-2xl bg-white p-2.5 transition-transform duration-250 ease-out hover:scale-[1.05] cursor-pointer"
-                  style={{ boxShadow: '0 4px 15px rgba(0,0,0,0.08)' }}>
+            <Link to="/" className="inline-block rounded-2xl bg-[var(--bg-surface)] p-2.5 transition-transform duration-250 ease-out hover:scale-[1.05] cursor-pointer"
+                  style={{ boxShadow: 'var(--shadow-card)' }}>
               <motion.img 
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -76,7 +71,7 @@ export function MarketingLayout({ children }: MarketingLayoutProps) {
               onMouseEnter={() => setMegaOpen(true)}
               onMouseLeave={() => setMegaOpen(false)}
             >
-              <button className="text-[17px] font-[600] text-[#1F2937] hover:text-[#16A34A] transition-colors flex items-center gap-1.5 py-4">
+              <button className="text-[17px] font-[600] text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors flex items-center gap-1.5 py-4">
                 Shop
                 <svg className={`w-4 h-4 transition-transform ${megaOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
               </button>
@@ -87,7 +82,7 @@ export function MarketingLayout({ children }: MarketingLayoutProps) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute top-[80%] left-1/2 -translate-x-1/2 mt-2 w-[520px] bg-white rounded-2xl border border-gray-100 shadow-2xl p-5 grid grid-cols-2 gap-3"
+                    className="absolute top-[80%] left-1/2 -translate-x-1/2 mt-2 w-[520px] bg-[var(--bg-elevated)] rounded-2xl border border-[var(--border-subtle)] shadow-2xl p-5 grid grid-cols-2 gap-3"
                   >
                     {megaCategories.map(({ icon: Icon, label, desc, href, color }) => (
                       <Link
@@ -100,7 +95,7 @@ export function MarketingLayout({ children }: MarketingLayoutProps) {
                           <Icon className="w-5 h-5" />
                         </div>
                         <div>
-                          <p className="text-[15px] font-[600] text-[#1F2937] group-hover:text-[#16A34A] transition-colors">{label}</p>
+                          <p className="text-[15px] font-[600] text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors">{label}</p>
                           <p className="text-[12px] text-gray-500 mt-0.5">{desc}</p>
                         </div>
                       </Link>
@@ -110,17 +105,17 @@ export function MarketingLayout({ children }: MarketingLayoutProps) {
               </AnimatePresence>
             </div>
 
-            <NavLink to="/solar-calculator" className="text-[17px] font-[600] text-[#1F2937] hover:text-[#16A34A] transition-colors py-4">
+            <NavLink to="/solar-calculator" className="text-[17px] font-[600] text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors py-4">
               Solar Calculator
             </NavLink>
-            <NavLink to="/products" className="text-[17px] font-[600] text-[#1F2937] hover:text-[#16A34A] transition-colors py-4">
+            <NavLink to="/products" className="text-[17px] font-[600] text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors py-4">
               All Products
             </NavLink>
           </nav>
 
           {/* Desktop Actions - Right */}
           <div className="hidden md:flex items-center justify-end gap-6 flex-1">
-            <Link to="/cart" className="text-[#1F2937] hover:text-[#16A34A] transition-colors relative p-2">
+            <Link to="/cart" className="text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors relative p-2">
               <ShoppingCart className="w-6 h-6" />
               {cartCount > 0 && (
                 <span className="absolute top-0 right-0 w-5 h-5 bg-[#16A34A] text-[11px] text-white flex items-center justify-center rounded-full font-bold shadow-sm">
@@ -136,7 +131,7 @@ export function MarketingLayout({ children }: MarketingLayoutProps) {
               </Link>
             ) : (
               <>
-                <Link to="/auth/sign-in" className="text-[17px] font-[600] text-[#1F2937] hover:text-[#16A34A] transition-colors">
+                <Link to="/auth/sign-in" className="text-[17px] font-[600] text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors">
                   Sign In
                 </Link>
                 <Link to="/auth/sign-up" 
@@ -150,7 +145,7 @@ export function MarketingLayout({ children }: MarketingLayoutProps) {
 
           {/* Mobile Hamburger */}
           <div className="md:hidden flex items-center justify-end gap-4 flex-1">
-            <Link to="/cart" className="text-[#1F2937] hover:text-[#16A34A] transition-colors relative p-2">
+            <Link to="/cart" className="text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors relative p-2">
               <ShoppingCart className="w-6 h-6" />
               {cartCount > 0 && (
                 <span className="absolute top-0 right-0 w-5 h-5 bg-[#16A34A] text-[11px] text-white flex items-center justify-center rounded-full font-bold shadow-sm">
@@ -160,7 +155,7 @@ export function MarketingLayout({ children }: MarketingLayoutProps) {
             </Link>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="text-[#1F2937] hover:text-[#16A34A] transition-colors p-2"
+              className="text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors p-2"
             >
               {mobileOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
             </button>
@@ -174,7 +169,7 @@ export function MarketingLayout({ children }: MarketingLayoutProps) {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden overflow-hidden bg-white border-t border-gray-100 shadow-lg"
+              className="md:hidden overflow-hidden bg-[var(--bg-elevated)] border-t border-[var(--border-subtle)] shadow-lg"
             >
               <div className="container-page py-4 space-y-1">
                 <p className="text-[10px] uppercase tracking-widest text-gray-500 px-4 pb-1 font-semibold">Categories</p>
@@ -220,7 +215,18 @@ export function MarketingLayout({ children }: MarketingLayoutProps) {
       </motion.header>
 
       {/* Content */}
-      <main className="flex-1 pt-[90px] lg:pt-[110px]">{children}</main>
+      <AnimatePresence mode="wait">
+        <motion.main 
+          key={location.pathname}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.3 }}
+          className="flex-1 pt-[90px] lg:pt-[110px]"
+        >
+          {children}
+        </motion.main>
+      </AnimatePresence>
 
       {/* Footer */}
       <footer className="border-t border-[var(--border-subtle)] py-12">

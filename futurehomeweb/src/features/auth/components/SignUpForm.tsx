@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import { Eye, EyeOff, Mail, Lock, User, ArrowRight, Loader2, CheckCircle2, XCircle } from 'lucide-react'
 import { signUpSchema, type SignUpFormData } from '../validation/authSchemas'
 import { useSignUp } from '../hooks/useAuthMutations'
+import { rateLimit } from '@/lib/rateLimit'
 import { cn } from '@/utils/cn'
 
 interface PasswordStrengthProps {
@@ -73,7 +74,13 @@ export function SignUpForm() {
   })
 
   const password = watch('password', '')
-  const onSubmit = async (data: SignUpFormData) => { await signUp.mutateAsync(data) }
+  const onSubmit = async (data: SignUpFormData) => {
+    if (!rateLimit('signUp', 2000)) {
+      console.warn('Too many sign up attempts, please wait.')
+      return
+    }
+    await signUp.mutateAsync(data) 
+  }
   const isLoading = isSubmitting || signUp.isPending
 
   return (
@@ -81,11 +88,12 @@ export function SignUpForm() {
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
         {/* Full Name */}
         <div className="space-y-1.5">
-          <label className="block text-sm font-medium text-[var(--text-secondary)]">Full name</label>
+          <label htmlFor="fullName" className="block text-sm font-medium text-[var(--text-secondary)]">Full name</label>
           <div className="relative">
             <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
             <input
               {...register('fullName')}
+              id="fullName"
               type="text"
               autoComplete="name"
               placeholder="John Doe"
@@ -101,11 +109,12 @@ export function SignUpForm() {
 
         {/* Email */}
         <div className="space-y-1.5">
-          <label className="block text-sm font-medium text-[var(--text-secondary)]">Email address</label>
+          <label htmlFor="email" className="block text-sm font-medium text-[var(--text-secondary)]">Email address</label>
           <div className="relative">
             <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
             <input
               {...register('email')}
+              id="email"
               type="email"
               autoComplete="email"
               placeholder="you@example.com"
@@ -121,11 +130,12 @@ export function SignUpForm() {
 
         {/* Password */}
         <div className="space-y-1.5">
-          <label className="block text-sm font-medium text-[var(--text-secondary)]">Password</label>
+          <label htmlFor="password" className="block text-sm font-medium text-[var(--text-secondary)]">Password</label>
           <div className="relative">
             <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
             <input
               {...register('password')}
+              id="password"
               type={showPassword ? 'text' : 'password'}
               autoComplete="new-password"
               placeholder="Create a strong password"
@@ -149,11 +159,12 @@ export function SignUpForm() {
 
         {/* Confirm Password */}
         <div className="space-y-1.5">
-          <label className="block text-sm font-medium text-[var(--text-secondary)]">Confirm password</label>
+          <label htmlFor="confirmPassword" className="block text-sm font-medium text-[var(--text-secondary)]">Confirm password</label>
           <div className="relative">
             <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
             <input
               {...register('confirmPassword')}
+              id="confirmPassword"
               type={showConfirm ? 'text' : 'password'}
               autoComplete="new-password"
               placeholder="Repeat your password"

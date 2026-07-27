@@ -1,6 +1,7 @@
 import { Product } from '@/types/product.types'
 import { Check, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
 
 interface ProductCardProps {
   product: Product
@@ -8,10 +9,16 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <Link to={`/products/${product.id}`} className="card overflow-hidden flex flex-col h-full group hover:shadow-md transition-shadow">
+    <motion.div
+      whileHover={{ y: -5 }}
+      transition={{ duration: 0.2, ease: 'easeOut' }}
+      className="h-full"
+    >
+      <Link to={`/products/${product.id}`} className="card overflow-hidden flex flex-col h-full group hover:shadow-lg transition-shadow">
       <div className="relative aspect-square overflow-hidden bg-white/5">
         {product.image_url ? (
           <img
+            loading="lazy"
             src={product.image_url}
             alt={product.title}
             className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
@@ -53,6 +60,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </span>
         </div>
       </div>
-    </Link>
+      </Link>
+    </motion.div>
   )
 }

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { supabase } from '@/services/supabase'
 import { STORAGE_BUCKETS } from '@/utils/constants'
 import type { Profile } from '@/types/global.types'

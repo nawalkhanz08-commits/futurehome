@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { supabase } from '@/services/supabase'
 import { STORAGE_BUCKETS } from '@/utils/constants'
 import type { Property, PropertyFilters, PaginatedResponse, PropertyWithAgent } from '@/types/global.types'

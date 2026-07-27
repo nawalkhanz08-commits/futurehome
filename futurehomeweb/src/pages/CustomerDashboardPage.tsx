@@ -1,5 +1,4 @@
-// @ts-nocheck
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate, Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
@@ -7,10 +6,10 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import {
   User, Package, Heart, Bell, Settings, Lock,
-  Camera, Loader2, ShieldCheck, Mail, Phone, FileText,
-  CheckCircle2, Clock, Truck, XCircle, Trash2, Eye,
-  ShoppingBag, ArrowRight, ChevronRight, Check, LogOut,
-  AlertCircle, Zap, Edit3,
+  Camera, Loader2, ShieldCheck, Mail, Phone,
+  CheckCircle2, Clock, Truck, XCircle, Trash2,
+  ShoppingBag, ChevronRight, Check, LogOut,
+  AlertCircle, Zap,
 } from 'lucide-react'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
 import { useAuth } from '@/contexts/AuthContext'
@@ -106,7 +105,7 @@ function ProfileTab() {
   const [emailError, setEmailError] = useState('')
   const [isChangingEmail, setIsChangingEmail] = useState(false)
 
-  const { register, handleSubmit, formState: { errors, isDirty }, reset, watch } = useForm({
+  const { register, handleSubmit, formState: { errors, isDirty }, reset } = useForm({
     resolver: zodResolver(profileSchema),
     values: { full_name: profile?.full_name ?? '', email: profile?.email ?? '', phone: profile?.phone ?? '', bio: profile?.bio ?? '' },
   })
@@ -328,7 +327,7 @@ function OrdersTab() {
                           <div key={idx} className="flex items-center gap-3">
                             <div className="w-12 h-12 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] overflow-hidden shrink-0">
                               {item.products?.image_url ? (
-                                <img src={item.products.image_url} alt="" className="w-full h-full object-cover" />
+                                <img loading="lazy" src={item.products.image_url} alt="" className="w-full h-full object-cover" />
                               ) : (
                                 <div className="w-full h-full flex items-center justify-center text-[var(--text-muted)]"><Package className="w-5 h-5" /></div>
                               )}
@@ -395,7 +394,7 @@ function WishlistTab() {
                 <Link to={`/products/${product?.id}`} className="block mb-3">
                   <div className="h-40 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] overflow-hidden">
                     {product?.image_url ? (
-                      <img src={product.image_url} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      <img loading="lazy" src={product.image_url} alt={product.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-[var(--text-muted)]"><ShoppingBag className="w-8 h-8" /></div>
                     )}
@@ -619,7 +618,7 @@ function PasswordTab() {
 // ─── MAIN DASHBOARD ────────────────────────────────────────────────────────
 
 export default function CustomerDashboardPage() {
-  const { profile, user } = useAuth()
+  const { profile } = useAuth()
   const [activeTab, setActiveTab] = useState<Tab>('profile')
   const { data: notifications } = useNotifications()
   const unreadCount = notifications?.filter((n: any) => !n.is_read).length ?? 0

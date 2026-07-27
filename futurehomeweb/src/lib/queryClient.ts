@@ -15,9 +15,13 @@ export const queryClient = new QueryClient({
     },
     mutations: {
       onError: (error) => {
+        let msg = error instanceof Error ? error.message : 'Please try again.'
+        if (msg.includes('schema cache') || msg.includes('Could not find the function')) {
+          msg = 'An unexpected server error occurred. Please try again or contact support.'
+        }
         toast({
           title: 'Something went wrong',
-          description: error instanceof Error ? error.message : 'Please try again.',
+          description: msg,
           variant: 'destructive',
         })
       },

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { DataTable, type Column } from '@/features/admin/components/DataTable'
 import { useAdminOrders, useUpdateOrderStatus, type Order } from '@/features/admin/hooks/useAdminCRM'
 import { toast } from '@/hooks/useToast'
-import { FileText, ChevronDown, Check, X } from 'lucide-react'
+import { FileText, ChevronDown, X } from 'lucide-react'
 import { cn } from '@/utils/cn'
 
 const STATUS_COLORS: Record<string, string> = {
@@ -150,7 +150,7 @@ export default function AdminOrdersPage() {
         searchKey="id"
         searchPlaceholder="Search order ID..."
         rowKey={(row) => row.id}
-        actions={(row) => (
+        actions={() => (
           <button
             onClick={() => toast({ title: 'Invoice generation coming soon!', variant: 'default' })}
             className="p-1.5 text-[var(--brand)] hover:bg-[var(--brand)]/10 rounded-lg transition-colors"

@@ -87,6 +87,7 @@ export function ProductGallery({ images, mainImage, title }: ProductGalleryProps
                     "w-full h-full object-contain transition-opacity duration-300",
                     isZoomed && index === selectedIndex ? "opacity-0" : "opacity-100"
                   )}
+                  loading={index === 0 ? "eager" : "lazy"}
                 />
                 {/* Zoom overlay */}
                 {isZoomed && index === selectedIndex && (
@@ -141,6 +142,7 @@ export function ProductGallery({ images, mainImage, title }: ProductGalleryProps
                   src={url}
                   alt={`Thumbnail ${index + 1}`}
                   className="w-full h-full object-cover bg-white"
+                  loading="lazy"
                 />
               </button>
             ))}

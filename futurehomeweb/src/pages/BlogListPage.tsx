@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 import { Loader2, Calendar, ArrowRight } from 'lucide-react'
 
 export default function BlogListPage() {
-  const { data: posts, isLoading } = useQuery({
+  const { data: posts, isLoading } = useQuery<any[]>({
     queryKey: ['blog-posts'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -56,6 +56,7 @@ export default function BlogListPage() {
                         src={post.thumbnail_url} 
                         alt={post.title} 
                         className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-green-100 to-emerald-50" />

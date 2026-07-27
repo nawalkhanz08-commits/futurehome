@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/services/supabase'
-import { ArrowLeft, Mail, Phone, MapPin, Package, Clock, TrendingUp } from 'lucide-react'
+import { ArrowLeft, Mail, Phone, Package, Clock, TrendingUp, Check } from 'lucide-react'
 import { StatCard } from '@/features/admin/components/StatCard'
 
 export default function AdminCustomerDetailsPage() {

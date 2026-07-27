@@ -5,6 +5,7 @@ import { useCartStore } from '@/features/cart/store/useCartStore'
 import { useCheckout } from '@/features/checkout/hooks/useCheckout'
 import { useAuth } from '@/contexts/AuthContext'
 import { ChevronRight, AlertCircle, Loader2, Tag, Check, CreditCard, Truck, MapPin } from 'lucide-react'
+import { toast } from '@/hooks/useToast'
 
 export default function CheckoutPage() {
   const { items, getTotal, clearCart } = useCartStore()
@@ -67,14 +68,14 @@ export default function CheckoutPage() {
         value: data.discount_value
       })
       setCouponCode('')
-    } catch (err: any) {
-      setCouponError(err.message)
+    } catch (err) {
+      setCouponError(err instanceof Error ? err.message : 'Invalid coupon')
     }
   }
 
   const handlePlaceOrder = async () => {
     if (!user) {
-      alert("Please login to place an order.")
+      toast({ title: 'Sign in required', description: 'Please login to place an order.', variant: 'destructive' })
       return
     }
 
@@ -101,8 +102,8 @@ export default function CheckoutPage() {
       clearCart()
       navigate('/checkout/success', { state: { orderId, total, paymentMethod } })
       
-    } catch (err: any) {
-      navigate('/checkout/failure', { state: { error: err.message } })
+    } catch (err) {
+      navigate('/checkout/failure', { state: { error: err instanceof Error ? err.message : 'Unknown error' } })
     }
   }
 
@@ -110,18 +111,18 @@ export default function CheckoutPage() {
 
   return (
     <MarketingLayout>
-      <div className="bg-slate-50 min-h-screen pt-24 pb-12">
+      <div className="bg-white min-h-screen pt-24 pb-12">
         <div className="container-custom">
           
           {/* Breadcrumb / Steps */}
           <nav className="flex items-center gap-2 text-sm font-medium mb-8">
-            <Link to="/cart" className="text-secondary hover:text-brand transition-colors">Cart</Link>
-            <ChevronRight className="w-4 h-4 text-slate-300" />
-            <span className={step === 1 ? "text-primary" : "text-secondary cursor-pointer hover:text-brand"} onClick={() => setStep(1)}>
+            <Link to="/cart" className="text-gray-500 hover:text-green-600 transition-colors">Cart</Link>
+            <ChevronRight className="w-4 h-4 text-gray-300" />
+            <span className={step === 1 ? "text-gray-900" : "text-gray-500 cursor-pointer hover:text-green-600"} onClick={() => setStep(1)}>
               Shipping Details
             </span>
-            <ChevronRight className="w-4 h-4 text-slate-300" />
-            <span className={step === 2 ? "text-primary" : "text-slate-400"}>
+            <ChevronRight className="w-4 h-4 text-gray-300" />
+            <span className={step === 2 ? "text-gray-900" : "text-gray-400"}>
               Payment & Review
             </span>
           </nav>
@@ -132,11 +133,11 @@ export default function CheckoutPage() {
             <div className="lg:col-span-2 space-y-8">
               
               {/* Step 1: Shipping Address */}
-              <div className={`bg-white rounded-3xl p-6 sm:p-8 shadow-sm border ${step === 1 ? 'border-brand/30 ring-1 ring-brand/10' : 'border-slate-100 opacity-60'}`}>
+              <div className={`bg-white rounded-3xl p-6 sm:p-8 shadow-sm border ${step === 1 ? 'border-green-600/30 ring-1 ring-green-600/10' : 'border-gray-200 opacity-60'}`}>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-8 h-8 rounded-full bg-brand/10 text-brand flex items-center justify-center font-bold text-sm">1</div>
-                  <h2 className="text-xl font-bold text-primary flex items-center gap-2">
-                    <MapPin className="w-5 h-5 text-secondary" />
+                  <div className="w-8 h-8 rounded-full bg-green-50 text-green-600 flex items-center justify-center font-bold text-sm">1</div>
+                  <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+                    <MapPin className="w-5 h-5 text-gray-500" />
                     Shipping Details
                   </h2>
                 </div>
@@ -145,40 +146,40 @@ export default function CheckoutPage() {
                   <form onSubmit={(e) => { e.preventDefault(); setStep(2) }} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-secondary mb-1">First Name</label>
-                        <input type="text" required value={address.firstName} onChange={e => setAddress({...address, firstName: e.target.value})} className="input-base w-full bg-slate-50" />
+                        <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                        <input id="firstName" type="text" required value={address.firstName} onChange={e => setAddress({...address, firstName: e.target.value})} className="input-base" />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-secondary mb-1">Last Name</label>
-                        <input type="text" required value={address.lastName} onChange={e => setAddress({...address, lastName: e.target.value})} className="input-base w-full bg-slate-50" />
+                        <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                        <input id="lastName" type="text" required value={address.lastName} onChange={e => setAddress({...address, lastName: e.target.value})} className="input-base" />
                       </div>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-secondary mb-1">Email</label>
-                        <input type="email" required value={address.email} onChange={e => setAddress({...address, email: e.target.value})} className="input-base w-full bg-slate-50" />
+                        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <input id="email" type="email" required value={address.email} onChange={e => setAddress({...address, email: e.target.value})} className="input-base" />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-secondary mb-1">Phone Number</label>
-                        <input type="tel" required value={address.phone} onChange={e => setAddress({...address, phone: e.target.value})} className="input-base w-full bg-slate-50" />
+                        <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                        <input id="phone" type="tel" required value={address.phone} onChange={e => setAddress({...address, phone: e.target.value})} className="input-base" />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-secondary mb-1">Street Address</label>
-                      <input type="text" required value={address.street} onChange={e => setAddress({...address, street: e.target.value})} className="input-base w-full bg-slate-50" />
+                      <label htmlFor="street" className="block text-sm font-medium text-gray-700 mb-1">Street Address</label>
+                      <input id="street" type="text" required value={address.street} onChange={e => setAddress({...address, street: e.target.value})} className="input-base" />
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                       <div className="col-span-2">
-                        <label className="block text-sm font-medium text-secondary mb-1">City</label>
-                        <input type="text" required value={address.city} onChange={e => setAddress({...address, city: e.target.value})} className="input-base w-full bg-slate-50" />
+                        <label htmlFor="city" className="block text-sm font-medium text-gray-700 mb-1">City</label>
+                        <input id="city" type="text" required value={address.city} onChange={e => setAddress({...address, city: e.target.value})} className="input-base" />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-secondary mb-1">State</label>
-                        <input type="text" required value={address.state} onChange={e => setAddress({...address, state: e.target.value})} className="input-base w-full bg-slate-50" />
+                        <label htmlFor="state" className="block text-sm font-medium text-gray-700 mb-1">State</label>
+                        <input id="state" type="text" required value={address.state} onChange={e => setAddress({...address, state: e.target.value})} className="input-base" />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-secondary mb-1">ZIP</label>
-                        <input type="text" required value={address.zip} onChange={e => setAddress({...address, zip: e.target.value})} className="input-base w-full bg-slate-50" />
+                        <label htmlFor="zip" className="block text-sm font-medium text-gray-700 mb-1">ZIP</label>
+                        <input id="zip" type="text" required value={address.zip} onChange={e => setAddress({...address, zip: e.target.value})} className="input-base" />
                       </div>
                     </div>
                     <div className="pt-4 flex justify-end">
@@ -187,7 +188,7 @@ export default function CheckoutPage() {
                   </form>
                 )}
                 {step === 2 && (
-                  <div className="text-sm text-secondary bg-slate-50 p-4 rounded-xl">
+                  <div className="text-sm text-gray-500 bg-gray-50 p-4 rounded-xl">
                     {address.firstName} {address.lastName}<br />
                     {address.street}<br />
                     {address.city}, {address.state} {address.zip}
@@ -196,39 +197,39 @@ export default function CheckoutPage() {
               </div>
 
               {/* Step 2: Payment Method */}
-              <div className={`bg-white rounded-3xl p-6 sm:p-8 shadow-sm border ${step === 2 ? 'border-brand/30 ring-1 ring-brand/10' : 'border-slate-100 opacity-60'}`}>
+              <div className={`bg-white rounded-3xl p-6 sm:p-8 shadow-sm border ${step === 2 ? 'border-green-600/30 ring-1 ring-green-600/10' : 'border-gray-200 opacity-60'}`}>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-8 h-8 rounded-full bg-brand/10 text-brand flex items-center justify-center font-bold text-sm">2</div>
-                  <h2 className="text-xl font-bold text-primary flex items-center gap-2">
-                    <CreditCard className="w-5 h-5 text-secondary" />
+                  <div className="w-8 h-8 rounded-full bg-green-50 text-green-600 flex items-center justify-center font-bold text-sm">2</div>
+                  <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+                    <CreditCard className="w-5 h-5 text-gray-500" />
                     Payment Method
                   </h2>
                 </div>
 
                 {step === 2 && (
                   <div className="space-y-4">
-                    <label className={`flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all ${paymentMethod === 'cod' ? 'border-brand bg-brand/5' : 'border-slate-100 hover:border-slate-200'}`}>
-                      <input type="radio" name="payment" value="cod" checked={paymentMethod === 'cod'} onChange={() => setPaymentMethod('cod')} className="w-5 h-5 text-brand" />
+                    <label className={`flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all ${paymentMethod === 'cod' ? 'border-green-500 bg-green-50/50' : 'border-gray-200 hover:border-gray-300'}`}>
+                      <input type="radio" name="payment" value="cod" checked={paymentMethod === 'cod'} onChange={() => setPaymentMethod('cod')} className="w-5 h-5 text-green-600" />
                       <div className="flex-1">
-                        <div className="font-bold text-primary">Cash on Delivery</div>
-                        <div className="text-sm text-secondary">Pay when your order arrives</div>
+                        <div className="font-bold text-gray-900">Cash on Delivery</div>
+                        <div className="text-sm text-gray-500">Pay when your order arrives</div>
                       </div>
-                      <Truck className="w-6 h-6 text-slate-400" />
+                      <Truck className="w-6 h-6 text-gray-400" />
                     </label>
 
-                    <label className={`flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all ${paymentMethod === 'jazzcash' ? 'border-brand bg-brand/5' : 'border-slate-100 hover:border-slate-200'}`}>
-                      <input type="radio" name="payment" value="jazzcash" checked={paymentMethod === 'jazzcash'} onChange={() => setPaymentMethod('jazzcash')} className="w-5 h-5 text-brand" />
+                    <label className={`flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all ${paymentMethod === 'jazzcash' ? 'border-green-500 bg-green-50/50' : 'border-gray-200 hover:border-gray-300'}`}>
+                      <input type="radio" name="payment" value="jazzcash" checked={paymentMethod === 'jazzcash'} onChange={() => setPaymentMethod('jazzcash')} className="w-5 h-5 text-green-600" />
                       <div className="flex-1">
-                        <div className="font-bold text-primary">JazzCash</div>
-                        <div className="text-sm text-secondary">Pay via JazzCash mobile account</div>
+                        <div className="font-bold text-gray-900">JazzCash</div>
+                        <div className="text-sm text-gray-500">Pay via JazzCash mobile account</div>
                       </div>
                     </label>
 
-                    <label className={`flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all ${paymentMethod === 'easypaisa' ? 'border-brand bg-brand/5' : 'border-slate-100 hover:border-slate-200'}`}>
-                      <input type="radio" name="payment" value="easypaisa" checked={paymentMethod === 'easypaisa'} onChange={() => setPaymentMethod('easypaisa')} className="w-5 h-5 text-brand" />
+                    <label className={`flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all ${paymentMethod === 'easypaisa' ? 'border-green-500 bg-green-50/50' : 'border-gray-200 hover:border-gray-300'}`}>
+                      <input type="radio" name="payment" value="easypaisa" checked={paymentMethod === 'easypaisa'} onChange={() => setPaymentMethod('easypaisa')} className="w-5 h-5 text-green-600" />
                       <div className="flex-1">
-                        <div className="font-bold text-primary">EasyPaisa</div>
-                        <div className="text-sm text-secondary">Pay via EasyPaisa mobile account</div>
+                        <div className="font-bold text-gray-900">EasyPaisa</div>
+                        <div className="text-sm text-gray-500">Pay via EasyPaisa mobile account</div>
                       </div>
                     </label>
                   </div>
@@ -238,26 +239,26 @@ export default function CheckoutPage() {
 
             {/* Right Column: Order Summary */}
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 sticky top-24">
-                <h3 className="text-xl font-bold text-primary mb-6">Order Summary</h3>
+              <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-200 sticky top-24">
+                <h3 className="text-xl font-bold text-gray-900 mb-6">Order Summary</h3>
                 
                 {/* Items preview */}
                 <div className="space-y-4 mb-6 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
                   {items.map(item => (
                     <div key={item.product.id} className="flex gap-4">
-                      <div className="w-16 h-16 rounded-lg bg-slate-50 overflow-hidden shrink-0 border border-slate-100">
-                        {item.product.image_url && <img src={item.product.image_url} alt={item.product.title} className="w-full h-full object-cover" />}
+                      <div className="w-16 h-16 rounded-lg bg-gray-50 overflow-hidden shrink-0 border border-gray-200">
+                        {item.product.image_url && <img loading="lazy" src={item.product.image_url} alt={item.product.title} className="w-full h-full object-cover" />}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-sm font-semibold text-primary line-clamp-1">{item.product.title}</div>
-                        <div className="text-xs text-secondary mb-1">Qty: {item.quantity}</div>
-                        <div className="text-sm font-bold text-primary">Rs {(item.product.price * item.quantity).toLocaleString()}</div>
+                        <div className="text-sm font-semibold text-gray-900 line-clamp-1">{item.product.title}</div>
+                        <div className="text-xs text-gray-500 mb-1">Qty: {item.quantity}</div>
+                        <div className="text-sm font-bold text-gray-900">Rs {(item.product.price * item.quantity).toLocaleString()}</div>
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="h-px bg-slate-100 mb-6" />
+                <div className="h-px bg-gray-200 mb-6" />
 
                 {/* Coupon Code */}
                 <div className="mb-6">
@@ -268,12 +269,12 @@ export default function CheckoutPage() {
                         placeholder="Discount code" 
                         value={couponCode}
                         onChange={e => setCouponCode(e.target.value)}
-                        className="input-base flex-1 bg-slate-50 text-sm"
+                        className="input-base flex-1"
                       />
                       <button 
                         onClick={handleApplyCoupon}
                         disabled={!couponCode || validateCoupon.isPending}
-                        className="btn-secondary px-4 text-sm"
+                        className="btn-secondary px-4 text-sm bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg"
                       >
                         {validateCoupon.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply'}
                       </button>
@@ -291,30 +292,30 @@ export default function CheckoutPage() {
                 </div>
 
                 <div className="space-y-3 mb-6 text-sm">
-                  <div className="flex justify-between text-secondary">
+                  <div className="flex justify-between text-gray-600">
                     <span>Subtotal</span>
-                    <span className="font-medium text-primary">Rs {subtotal.toLocaleString()}</span>
+                    <span className="font-medium text-gray-900">Rs {subtotal.toLocaleString()}</span>
                   </div>
                   {discount > 0 && (
-                    <div className="flex justify-between text-brand font-medium">
+                    <div className="flex justify-between text-green-600 font-medium">
                       <span>Discount</span>
                       <span>- Rs {discount.toLocaleString()}</span>
                     </div>
                   )}
-                  <div className="flex justify-between text-secondary">
+                  <div className="flex justify-between text-gray-600">
                     <span>Tax (16%)</span>
-                    <span className="font-medium text-primary">Rs {tax.toLocaleString()}</span>
+                    <span className="font-medium text-gray-900">Rs {tax.toLocaleString()}</span>
                   </div>
-                  <div className="flex justify-between text-secondary">
+                  <div className="flex justify-between text-gray-600">
                     <span>Shipping</span>
-                    <span className="font-medium text-primary">Free</span>
+                    <span className="font-medium text-gray-900">Free</span>
                   </div>
                 </div>
                 
-                <div className="pt-4 border-t border-slate-100 mb-8">
+                <div className="pt-4 border-t border-gray-200 mb-8">
                   <div className="flex justify-between items-end">
-                    <span className="font-bold text-primary">Total</span>
-                    <span className="text-2xl font-bold text-primary">Rs {total.toLocaleString()}</span>
+                    <span className="font-bold text-gray-900">Total</span>
+                    <span className="text-2xl font-bold text-gray-900">Rs {total.toLocaleString()}</span>
                   </div>
                 </div>
 

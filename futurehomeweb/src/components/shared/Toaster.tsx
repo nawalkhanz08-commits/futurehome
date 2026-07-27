@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle2, XCircle, Info, X } from 'lucide-react'
-import { useToastListener } from '@/hooks/useToast'
+import { addToastListener } from '@/hooks/useToast'
 
 interface Toast {
   id: string
@@ -14,7 +14,7 @@ export function Toaster() {
   const [toasts, setToasts] = useState<Toast[]>([])
 
   useEffect(() => {
-    const unsubscribe = useToastListener((toast) => {
+    const unsubscribe = addToastListener((toast) => {
       setToasts((prev) => [...prev, toast])
       setTimeout(() => {
         setToasts((prev) => prev.filter((t) => t.id !== toast.id))

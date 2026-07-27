@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import { Eye, EyeOff, Mail, Lock, ArrowRight, Loader2 } from 'lucide-react'
 import { signInSchema, type SignInFormData } from '../validation/authSchemas'
 import { useSignIn } from '../hooks/useAuthMutations'
+import { rateLimit } from '@/lib/rateLimit'
 import { cn } from '@/utils/cn'
 
 export function SignInForm() {
@@ -21,6 +22,11 @@ export function SignInForm() {
   })
 
   const onSubmit = async (data: SignInFormData) => {
+    if (!rateLimit('signIn', 2000)) {
+      // Could show a toast here in a real app
+      console.warn('Too many sign in attempts, please wait.')
+      return
+    }
     await signIn.mutateAsync(data)
   }
 
@@ -32,13 +38,14 @@ export function SignInForm() {
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
         {/* Email */}
         <div className="space-y-1.5">
-          <label className="block text-sm font-medium text-[var(--text-secondary)]">
+          <label htmlFor="email" className="block text-sm font-medium text-[var(--text-secondary)]">
             Email address
           </label>
           <div className="relative">
             <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
             <input
               {...register('email')}
+              id="email"
               type="email"
               autoComplete="email"
               placeholder="you@example.com"
@@ -62,7 +69,7 @@ export function SignInForm() {
         {/* Password */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label className="block text-sm font-medium text-[var(--text-secondary)]">
+            <label htmlFor="password" className="block text-sm font-medium text-[var(--text-secondary)]">
               Password
             </label>
             <Link
@@ -76,6 +83,7 @@ export function SignInForm() {
             <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
             <input
               {...register('password')}
+              id="password"
               type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
               placeholder="••••••••"

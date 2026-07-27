@@ -96,7 +96,7 @@ export default function AddPropertyPage() {
       }
 
       navigate(`/properties/${newProperty.id}`)
-    } catch (err) {
+    } catch {
       // Error handled by mutation toast
     }
   }

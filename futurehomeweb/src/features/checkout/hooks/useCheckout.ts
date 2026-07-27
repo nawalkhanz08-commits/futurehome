@@ -39,7 +39,7 @@ export function useCheckout() {
   const placeOrder = useMutation({
     mutationFn: async (payload: OrderPayload) => {
       // Call the RPC function
-      const { data, error } = await (supabase.rpc as any)('place_order', {
+      const args: Record<string, any> = {
         p_user_id: payload.userId,
         p_subtotal: payload.subtotal,
         p_tax: payload.tax,
@@ -47,9 +47,14 @@ export function useCheckout() {
         p_total: payload.total,
         p_shipping_address: payload.shippingAddress,
         p_payment_method: payload.paymentMethod,
-        p_coupon_code: payload.couponCode || null,
         p_items: payload.items
-      })
+      }
+      
+      if (payload.couponCode) {
+        args.p_coupon_code = payload.couponCode
+      }
+
+      const { data, error } = await (supabase.rpc as any)('place_order', args)
 
       if (error) {
         throw new Error(error.message || 'Failed to place order')

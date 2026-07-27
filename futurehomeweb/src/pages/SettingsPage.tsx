@@ -1,11 +1,9 @@
 import { motion } from 'framer-motion'
-import { Settings, Bell, Shield, Moon, Sun, Monitor } from 'lucide-react'
+import { Settings, Bell, Shield } from 'lucide-react'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
 import { pageVariants } from '@/lib/animations'
-import { useState } from 'react'
 
 export default function SettingsPage() {
-  const [theme, setTheme] = useState<'light' | 'dark' | 'system'>('dark')
   
   return (
     <DashboardLayout>
@@ -26,31 +24,6 @@ export default function SettingsPage() {
         </div>
 
         <div className="space-y-6">
-          {/* Appearance */}
-          <div className="card p-6">
-            <h2 className="text-lg font-bold text-[var(--text-primary)] mb-4">Appearance</h2>
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                { id: 'light', label: 'Light', icon: Sun },
-                { id: 'dark', label: 'Dark', icon: Moon },
-                { id: 'system', label: 'System', icon: Monitor },
-              ].map(({ id, label, icon: Icon }) => (
-                <button
-                  key={id}
-                  onClick={() => setTheme(id as any)}
-                  className={`p-4 rounded-xl border flex flex-col items-center gap-2 transition-all ${
-                    theme === id
-                      ? 'bg-[var(--brand-muted)] border-[var(--brand)] text-[var(--brand)]'
-                      : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-default)]'
-                  }`}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span className="text-sm font-medium">{label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Notifications */}
           <div className="card p-6">
             <div className="flex items-center gap-2 mb-4">

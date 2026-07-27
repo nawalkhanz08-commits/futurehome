@@ -1,4 +1,3 @@
-// @ts-nocheck
 import type { AuthError, AuthResponse, Session } from '@supabase/supabase-js'
 import { supabase } from '@/services/supabase'
 

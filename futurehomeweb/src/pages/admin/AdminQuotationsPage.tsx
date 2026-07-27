@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { DataTable, type Column } from '@/features/admin/components/DataTable'
 import { useAdminQuotations, useUpdateQuotationStatus, type Quotation } from '@/features/admin/hooks/useAdminCRM'
 import { toast } from '@/hooks/useToast'
-import { ChevronDown, Check, X, FileText } from 'lucide-react'
+import { ChevronDown, X } from 'lucide-react'
 import { cn } from '@/utils/cn'
 
 const STATUS_COLORS: Record<string, string> = {

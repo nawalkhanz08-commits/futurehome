@@ -14,7 +14,7 @@ serve(async (req) => {
   }
 
   try {
-    const { type, orderId, quotationId, status } = await req.json()
+    const { type, status } = await req.json()
 
     // 1. We would fetch the order/quotation details from Supabase using the ID
     // 2. We would construct the HTML email template based on `type` and `status`

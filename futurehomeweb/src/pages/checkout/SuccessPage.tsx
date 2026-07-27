@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { MarketingLayout } from '@/layouts/MarketingLayout'
-import { CheckCircle2, Package, ArrowRight, ShoppingBag, Truck } from 'lucide-react'
+import { CheckCircle2, ArrowRight, ShoppingBag, Truck } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 export default function SuccessPage() {
