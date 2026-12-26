@@ -7,6 +7,10 @@ export function useProductDetail(id: string) {
   return useQuery({
     queryKey: ['product', id],
     queryFn: async () => {
+      if (!import.meta.env.VITE_SUPABASE_URL) {
+        const demo = demoProducts.find((p) => p.id === id)
+        if (demo) return { ...demo, images: [] } as ProductWithDetails
+      }
       const response = await supabase
         .from('products')
         .select(`
