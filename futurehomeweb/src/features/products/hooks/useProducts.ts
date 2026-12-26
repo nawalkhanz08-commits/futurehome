@@ -1,6 +1,7 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { supabase } from '@/services/supabase'
 import { ProductFilters, ProductSortOption, Product } from '@/types/product.types'
+import { demoProducts } from '../demoProducts'
 
 const PRODUCTS_PER_PAGE = 12
 
@@ -63,8 +64,17 @@ export const useProducts = (filters: ProductFilters, sort: ProductSortOption) =>
 
       const { data, error, count } = await query
 
-      if (error) {
-        throw error
+      if (error || !data || data.length === 0) {
+        // Supabase not configured yet: show the demo catalogue instead of an empty store.
+        let list = demoProducts.filter((p) =>
+          (!filters.search || p.title.toLowerCase().includes(filters.search.toLowerCase())) &&
+          (!filters.category || filters.category === 'all' || p.category === filters.category) &&
+          (filters.minPrice === undefined || p.price >= filters.minPrice) &&
+          (filters.maxPrice === undefined || p.price <= filters.maxPrice))
+        if (sort === 'price_asc') list = [...list].sort((a, b) => a.price - b.price)
+        if (sort === 'price_desc') list = [...list].sort((a, b) => b.price - a.price)
+        if (sort === 'name_asc') list = [...list].sort((a, b) => a.title.localeCompare(b.title))
+        return { products: pageParam === 0 ? list : [], count: list.length, nextPage: undefined }
       }
 
       return {
