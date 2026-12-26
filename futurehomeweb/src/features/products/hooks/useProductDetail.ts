@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/services/supabase'
 import { ProductWithDetails, ProductReview, Product } from '@/types/product.types'
+import { demoProducts } from '../demoProducts'
 
 export function useProductDetail(id: string) {
   return useQuery({
@@ -18,8 +19,12 @@ export function useProductDetail(id: string) {
       const error = response.error
       const data: any = response.data
 
-      if (error) throw error
-      
+      if (error || !data) {
+        const demo = demoProducts.find((p) => p.id === id)
+        if (demo) return { ...demo, images: [] } as ProductWithDetails
+        if (error) throw error
+      }
+
       // Sort images by order_index
       if (data && data.images) {
         data.images.sort((a: any, b: any) => a.order_index - b.order_index)
@@ -41,7 +46,7 @@ export function useProductReviews(productId: string) {
         .eq('product_id', productId)
         .order('created_at', { ascending: false })
 
-      if (error) throw error
+      if (error) return [] as ProductReview[]
       return data as ProductReview[]
     },
     enabled: !!productId,
@@ -61,7 +66,9 @@ export function useRelatedProducts(category: string | undefined, currentProductI
         .neq('id', currentProductId)
         .limit(4)
 
-      if (error) throw error
+      if (error || !data || data.length === 0) {
+        return demoProducts.filter((p) => p.category === category && p.id !== currentProductId).slice(0, 4)
+      }
       return data as Product[]
     },
     enabled: !!category && !!currentProductId,
