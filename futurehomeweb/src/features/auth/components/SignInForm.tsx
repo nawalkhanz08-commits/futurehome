@@ -130,6 +130,10 @@ export function SignInForm() {
         </motion.button>
       </form>
 
+      <p className="text-center text-xs text-[var(--text-muted)] bg-green-50 border border-green-200 rounded-lg px-3 py-2">
+        Demo store: browse products without signing in. Accounts activate once the database is connected.
+      </p>
+
       {/* Sign up link */}
       <p className="text-center text-sm text-[var(--text-muted)]">
         Don't have an account?{' '}
