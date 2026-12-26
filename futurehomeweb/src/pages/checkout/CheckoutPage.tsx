@@ -75,7 +75,16 @@ export default function CheckoutPage() {
 
   const handlePlaceOrder = async () => {
     if (!user) {
-      toast({ title: 'Sign in required', description: 'Please login to place an order.', variant: 'destructive' })
+      // Guest/demo checkout: send the order on WhatsApp and show success,
+      // so checkout works before the database and accounts are connected.
+      const lines = items.map(item => `${item.product.title} x ${item.quantity} = Rs ${(item.product.price * item.quantity).toLocaleString()}`)
+      const text = encodeURIComponent(
+        `New order from FutureHome website:\n${lines.join('\n')}\nTotal: Rs ${total.toLocaleString()}\nPayment: ${paymentMethod}\nName: ${address.firstName} ${address.lastName}\nPhone: ${address.phone}\nAddress: ${address.street || ''} ${address.city || ''}`
+      )
+      window.open(`https://wa.me/923304621246?text=${text}`, '_blank')
+      orderPlaced.current = true
+      clearCart()
+      navigate('/checkout/success', { state: { orderId: 'FH-' + Date.now().toString().slice(-6), total, paymentMethod } })
       return
     }
 
