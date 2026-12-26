@@ -196,18 +196,25 @@ export function SignUpForm() {
         </motion.button>
       </form>
 
+      <p className="text-center text-xs text-[var(--text-muted)] bg-green-50 border border-green-200 rounded-lg px-3 py-2">
+        Demo store: you can shop and checkout without an account. Accounts activate once the database is connected.
+      </p>
+      <p className="text-center">
+        <Link to="/products" className="text-[var(--text-accent)] font-semibold hover:underline">Continue shopping without account</Link>
+      </p>
+
       <p className="text-center text-sm text-[var(--text-muted)]">
         Already have an account?{' '}
-        <Link to="/auth/sign-in" className="text-[var(--text-accent)] hover:text-white font-medium transition-colors">
+        <Link to="/auth/sign-in" className="text-[var(--text-accent)] hover:text-[var(--text-primary)] font-medium transition-colors">
           Sign in
         </Link>
       </p>
 
       <p className="text-center text-xs text-[var(--text-muted)]">
         By creating an account, you agree to our{' '}
-        <a href="#" className="underline hover:text-white transition-colors">Terms of Service</a>{' '}
+        <a href="#" className="underline hover:text-[var(--text-primary)] transition-colors">Terms of Service</a>{' '}
         and{' '}
-        <a href="#" className="underline hover:text-white transition-colors">Privacy Policy</a>.
+        <a href="#" className="underline hover:text-[var(--text-primary)] transition-colors">Privacy Policy</a>.
       </p>
     </div>
   )
